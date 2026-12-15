@@ -38,6 +38,8 @@ module.exports = async function handler(req, res) {
         "Content-Type": "application/json",
         "x-api-key": apiKey,
         "anthropic-version": "2023-06-01",
+        // Server-side refusal fallback (body.fallbacks) needs this beta header.
+        ...(body.fallbacks ? { "anthropic-beta": "server-side-fallback-2026-07-01" } : {}),
       },
       body: JSON.stringify(body),
     });
